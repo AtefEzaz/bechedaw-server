@@ -1,6 +1,4 @@
 import express from "express";
-
-import { client, listings } from "./db.js";
 import cors from "cors";
 import { ObjectId } from "mongodb";
 import { listings } from "./db.js";
@@ -11,18 +9,6 @@ import manage from "./manage.js";
 import extras from "./extras.js";
 
 const app = express();
-app.get("/api/health", async (req, res) => {
-  try {
-    await client.db("bechedaw").command({ ping: 1 });
-    res.json({ database: "connected" });
-  } catch (error) {
-    res.status(500).json({
-      error: error.name,
-      reason: error.codeName || error.code || null,
-    });
-  }
-});
-
 app.get("/", (req, res) => res.send("Bechedaw API is running"));
 app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use("/api/upload", express.json({ limit: "4mb" }));
