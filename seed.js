@@ -12,6 +12,24 @@ const rows = [
   ["IELTS preparation books", "Books", 1100],
   ["Leather office shoes", "Fashion", 1500],
   ["Microwave oven", "Home Appliances", 5500],
+  ["Samsung Galaxy A52", "Electronics", 17000],
+  ["Sony headphones", "Electronics", 6500],
+  ["Canon DSLR camera", "Electronics", 38000],
+  ["Office chair", "Furniture", 3500],
+  ["Three seat sofa", "Furniture", 15000],
+  ["Wooden wardrobe", "Furniture", 12000],
+  ["Electric scooter", "Vehicles", 42000],
+  ["Kids cycle", "Vehicles", 3200],
+  ["Honda CB Hornet", "Vehicles", 135000],
+  ["English novel bundle", "Books", 900],
+  ["JavaScript programming book", "Books", 600],
+  ["HSC physics book set", "Books", 500],
+  ["Jamdani saree", "Fashion", 4000],
+  ["Running shoes", "Fashion", 1800],
+  ["Wrist watch", "Fashion", 2200],
+  ["Washing machine", "Home Appliances", 12000],
+  ["Ceiling fan", "Home Appliances", 1500],
+  ["Rice cooker", "Home Appliances", 1700],
 ];
 const areas = ["Bashundhara", "Mirpur", "Dhanmondi", "Uttara"];
 await listings.deleteMany({ sample: true });
@@ -32,4 +50,4 @@ await listings.insertMany(
   })),
 );
 await client.close();
-console.log("Seeded 12 sample listings");
+console.log(`Seeded ${rows.length} sample listings`);
