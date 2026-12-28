@@ -6,17 +6,20 @@ import router from "./routes.js";
 import orderRoutes from "./orders.js";
 import assistant from "./assistant.js";
 import manage from "./manage.js";
+import extras from "./extras.js";
 
 const app = express();
 app.get("/", (req, res) => res.send("Bechedaw API is running"));
 app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use("/api/upload", express.json({ limit: "4mb" }));
+app.use("/api/apply", express.json({ limit: "1mb" }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use("/api", router);
 app.use("/api", orderRoutes);
 app.use("/api", assistant);
 app.use("/api", manage);
+app.use("/api", extras);
 const safe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const sorts = {
   newest: { createdAt: -1 },
@@ -69,13 +72,3 @@ app.use((err, req, res, next) => {
 });
 if (!process.env.VERCEL) app.listen(5000, () => console.log("API on :5000"));
 export default app;
-
-app.use(
-  cors({
-    origin: "http://localhost:3000",
-    credentials: true,
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-  }),
-);
-app.use(express.json());
