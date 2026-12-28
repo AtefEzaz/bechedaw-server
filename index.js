@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { ObjectId } from "mongodb";
-import { client, listings } from "./db.js";
+import { listings } from "./db.js";
 import router from "./routes.js";
 import orderRoutes from "./orders.js";
 import assistant from "./assistant.js";
@@ -11,17 +11,6 @@ import extras from "./extras.js";
 const app = express();
 app.get("/", (req, res) => res.send("Bechedaw API is running"));
 app.use(cors({ origin: process.env.CLIENT_URL }));
-
-// Temporary check: stays above the other routes
-app.get("/api/health", async (req, res, next) => {
-  try {
-    await client.db("bechedaw").command({ ping: 1 });
-    res.json({ database: "connected" });
-  } catch (error) {
-    next(error);
-  }
-});
-
 app.use("/api/upload", express.json({ limit: "4mb" }));
 app.use("/api/apply", express.json({ limit: "1mb" }));
 app.use(express.json());
@@ -80,10 +69,7 @@ app.get("/api/listings/:id", async (req, res) => {
 
 app.use((err, req, res, next) => {
   console.error(err);
-  // "error" and "code" are temporary, for debugging
-  res
-    .status(500)
-    .json({ message: "Server error", error: err.name, code: err.code });
+  res.status(500).json({ message: "Server error" });
 });
 
 if (!process.env.VERCEL) app.listen(5000, () => console.log("API on :5000"));
